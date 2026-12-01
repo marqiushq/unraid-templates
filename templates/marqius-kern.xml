@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>Marqius-Kern</Name>
-  <Repository>marqius/kern</Repository>
+  <Repository>marqius/kern:latest</Repository>
   <Registry>https://hub.docker.com/r/marqius/kern</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
@@ -11,7 +11,7 @@
   <ReadMe>https://marqius.com/gotenberg/guide/</ReadMe>
   <Overview>Marqius Kern is the Gotenberg-compatible PDF server. Keep your Gotenberg setup and change one line: it answers Gotenberg's API, 8.x and 9.x, on port 3000 with the same gotenberg command and flags, so Paperless-ngx and every Gotenberg client keep working as they are.
 
-It turns HTML pages, web addresses, Markdown, Word, Excel and PowerPoint files and emails (.eml, .msg, .mbox, .pst) into PDFs, and merges, splits and stamps PDFs. A 41 MB image instead of 665 MB, ready in 0.14 seconds, 9 MB of memory instead of 144 MB, and no Chromium or LibreOffice to keep patched.
+It turns HTML pages, web addresses, Markdown, Word, Excel and PowerPoint files and emails (.eml, .msg, .mbox, .pst) into PDFs, and merges, splits and stamps PDFs. Its image is 41 MB where Gotenberg 9.11.0's is 613 MB (compressed, as Docker Hub shows them); it is ready in 0.14 seconds, uses about 9 MB of memory after its first PDF, and has no Chromium or LibreOffice to keep patched.
 
 Paperless-ngx: set PAPERLESS_TIKA_GOTENBERG_ENDPOINT to http://[your server's address]:3000.
 
@@ -19,19 +19,28 @@ Tested in public with Gotenberg's own test suites and the tests of 12 client lib
 
 Free for personal projects, teaching and learning, and open-source projects with a Community key. A business needs a paid licence: https://marqius.com/licence/marqius-kern
 
-For a server without internet access, use the tag marqius/kern:fonts, which carries fonts for every writing system.</Overview>
+The latest tag follows every release; Changes says what each brings. For a server without internet access, choose the fonts tag, which carries fonts for every writing system.</Overview>
   <Category>Productivity: Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:3000]/health</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/marqiushq/unraid-templates/main/templates/marqius-kern.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/marqiushq/unraid-templates/main/marqius-kern.png</Icon>
   <ExtraSearchTerms>gotenberg gotenberg-alternative pdf pdf-api html-to-pdf word-to-pdf docx-to-pdf excel-to-pdf xlsx-to-pdf powerpoint-to-pdf office-to-pdf email-to-pdf eml msg mbox pst paperless paperless-ngx tika document-conversion invoices merge-pdf</ExtraSearchTerms>
-  <Changes>Initial release: Marqius Kern 0.12.18, answering Gotenberg 8.40.0's and 9.10.3's APIs.</Changes>
+  <Changes>### 0.12.19 (1 December 2026)
+- solidtime's reports print as Gotenberg prints them: bold text, page numbers, table headings and backgrounds.
+- An empty KERN_* setting counts as unset.
+### 0.12.18 (30 November 2026)
+- First release: Gotenberg 8.40.0's and 9.10.3's APIs on one server.</Changes>
+  <DefaultTagDescription>latest: every release, fonts fetched when a page needs them</DefaultTagDescription>
+  <Branch>
+    <Tag>fonts</Tag>
+    <TagDescription>fonts: every release, with fonts for every writing system inside, for servers without internet access</TagDescription>
+  </Branch>
   <Date>2026-12-01</Date>
   <License>Proprietary. Free Community licence for personal, teaching and open-source use; a paid licence for business.</License>
   <Config Name="API Port" Target="3000" Default="3000" Mode="tcp" Description="The port Gotenberg clients and Paperless-ngx call, the same as Gotenberg's." Type="Port" Display="always" Required="true" Mask="false">3000</Config>
   <Config Name="Licence" Target="MARQIUS_LICENCE" Default="" Description="Optional. Your licence key, or the path of a file inside the container that holds it. Left empty, the server works and logs that it has none. Free Community key: https://marqius.com/licence/marqius-kern" Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="Gotenberg version reported" Target="KERN_GOTENBERG_VERSION" Default="8.40.0|9.10.3" Description="What /version reports. Choose 9.10.3 if your code was written for Gotenberg 9 (the .NET client 4 reads /version to choose its requests). Both APIs are answered either way." Type="Variable" Display="advanced" Required="true" Mask="false">8.40.0</Config>
-  <Config Name="Basic auth" Target="API_ENABLE_BASIC_AUTH" Default="false|true" Description="true asks every caller for the user name and password below, as Gotenberg's --api-enable-basic-auth does. /health stays open." Type="Variable" Display="advanced" Required="true" Mask="false">false</Config>
-  <Config Name="Basic auth user name" Target="GOTENBERG_API_BASIC_AUTH_USERNAME" Default="" Description="Used when Basic auth is true." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Basic auth password" Target="GOTENBERG_API_BASIC_AUTH_PASSWORD" Default="" Description="Used when Basic auth is true." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Basic auth" Target="API_ENABLE_BASIC_AUTH" Default="false|true" Description="true asks every caller for the user name and password below, as Gotenberg's --api-enable-basic-auth does; both must then be set, or the container stops at start. /health stays open." Type="Variable" Display="advanced" Required="true" Mask="false">false</Config>
+  <Config Name="Basic auth user name" Target="GOTENBERG_API_BASIC_AUTH_USERNAME" Default="" Description="Required when Basic auth is true: left empty, the container stops at start." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Basic auth password" Target="GOTENBERG_API_BASIC_AUTH_PASSWORD" Default="" Description="Required when Basic auth is true: left empty, the container stops at start." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>

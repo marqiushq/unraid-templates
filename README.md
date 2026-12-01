@@ -6,7 +6,7 @@ The Gotenberg-compatible PDF server, as an Unraid Community Apps template, from 
 
 | | |
 |---|---|
-| **Smaller and quicker** | A 41 MB image instead of 665 MB, ready in 0.14 seconds, 9 MB of memory instead of 144 MB. |
+| **Smaller and quicker** | A 41 MB image where Gotenberg 9.11.0's is 613 MB (compressed, as Docker Hub shows them); ready in 0.14 seconds, about 9 MB of memory after its first PDF. |
 | **Nothing to babysit** | No Chromium and no LibreOffice inside: one program. |
 | **Emails into PDFs** | `.eml`, `.msg`, `.mbox` and `.pst` files become archival PDFs that keep their attachments. |
 | **Proof in public** | Gotenberg's own test suites and the tests of 12 client libraries and apps: [the scoreboard](https://github.com/marqiushq/gotenberg-compatibility). |
@@ -27,7 +27,11 @@ Under **Show more settings**, set **Gotenberg version reported** to `9.10.3`. Bo
 
 ### A server without internet access
 
-Change the repository to `marqius/kern:fonts`: the same server, with fonts for every writing system inside.
+Choose the `fonts` tag when you install, or set the repository to `marqius/kern:fonts`: the same server, with fonts for every writing system inside.
+
+### Updates
+
+The template follows `latest`, so Unraid offers each release as an update; the template's Changes says what each brings.
 
 ## Licence
 
