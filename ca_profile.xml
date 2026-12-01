@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>
+**Marqius Kern**, from Simple AI LLC: the Gotenberg-compatible PDF server.
+
+Keep your Gotenberg setup and change one line. Marqius Kern answers Gotenberg's API, 8.x and 9.x, on port 3000 with the same `gotenberg` command and flags, so Paperless-ngx and every Gotenberg client keep working. It turns HTML, Markdown, Word, Excel, PowerPoint and emails into PDFs from a 41 MB image, with no Chromium or LibreOffice inside.
+
+- Compatibility results, in public: https://github.com/marqiushq/gotenberg-compatibility
+- Guide: https://marqius.com/gotenberg/guide/
+- Support: https://github.com/marqiushq/unraid-templates/issues
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/marqiushq/unraid-templates/main/icon.svg</Icon>
+  <WebPage>https://marqius.com/gotenberg/</WebPage>
+</CommunityApplications>
